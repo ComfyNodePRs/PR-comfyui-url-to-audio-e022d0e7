@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-url-to-audio"
 description = "ComfyUI custom node — load AUDIO from a public URL. Bypasses torchcodec entirely. Multi-backend: torchaudio / soundfile / ffmpeg."
-version = "1.0.0"
+version = "1.0.1"
 license = { text = "MIT" }
 dependencies = ["requests", "soundfile"]
 

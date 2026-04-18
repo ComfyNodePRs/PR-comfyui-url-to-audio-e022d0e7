@@ -42,18 +42,16 @@ class URL_To_Audio:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "url": ("STRING", {"multiline": False, "default": ""}),
+                # forceInput=True hace que sea solo conexión, no campo manual.
+                "url": ("STRING", {"multiline": False, "default": "", "forceInput": True}),
             },
             "optional": {
                 "timeout_sec": ("INT", {"default": 90, "min": 5, "max": 600}),
             },
         }
 
-    @classmethod
-    def VALIDATE_INPUTS(cls, url, **kwargs):
-        if not isinstance(url, str) or not url.strip():
-            return "url vacío"
-        return True
+    # NO VALIDATE_INPUTS — ComfyUI llama el método por cada campo, rompe la validación.
+    # La validación real (URL no vacía) ocurre dentro de load() en runtime.
 
     # ───────────────────── helpers ──────────────────────
 
